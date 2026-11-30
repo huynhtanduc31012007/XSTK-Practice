@@ -118,6 +118,81 @@ cat(P_A)
 
 
 
+PhepThu = function(){
+  data = sample(1:20, 5, FALSE)
+  return (sort(data))
+}
+BienCo = function(){
+  data = PhepThu()
+  for (i in 1:4){
+    if (data[i] + 1 == data[i + 1])
+      return (TRUE)
+  }
+  return (FALSE)
+}
+
+P_A = mean(replicate(1000, BienCo()))
+cat(P_A)
+
+
+
+
+BienCo = function(n, k){
+  door = 1:n
+  Car = sample(door, 1)
+  choice = sample(door, 1)
+  
+  can_open = door[door != Car & door != choice]
+  
+  if (length(can_open) == 1)
+    opened = can_open
+  else 
+    opened = sample(can_open, k, FALSE)
+  
+  switchs = door[door != choice & !(door %in% opened)]
+  
+  exchange = switchs[sample(length(switchs), 1)]
+  
+  return (c(choice == Car, exchange == Car))
+}
+
+simp = replicate(1000, BienCo(3, 1))
+
+cat("Giu cua: ", mean(simp[1, ]), '\n')
+cat("Doi cua: ", mean(simp[2, ]))
+
+
+
+
+
+
+
+
+
+BienCo = function(n, k){
+  doors = 1:n
+  Car = sample(doors, 1)
+  Choice = sample(doors, 1)
+  
+  can_open = doors[doors != Choice & doors != Car]
+  if (length(can_open) == 1)
+    opened = can_open
+  else 
+    opened = sample(can_open, k)
+  
+  can_switch = doors[doors != Choice & !(doors %in% opened)]
+  
+  exc = can_switch[sample(length(can_switch), 1)]
+  
+  return (c(Choice == Car, exc == Car))
+}
+n = 50
+k = 20
+simp = replicate(10000, BienCo(n, k))
+cat("Xac suat neu giu cua:", mean(simp[1, ]), "Gia tri chinh xac:", 1/n, '\n')
+cat("Xac suat neu doi cua:", mean(simp[2, ]), "Gia tri chinh xac:", (n-1)/ (n * (n - k - 1)))
+
+
 
 
 

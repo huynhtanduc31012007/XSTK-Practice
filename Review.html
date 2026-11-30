@@ -376,7 +376,7 @@ n = 10000
 BienCo = replicate(n, A())
 P_A = mean(BienCo)
 cat(P_A)</code></pre>
-<pre><code>## 0.2414</code></pre>
+<pre><code>## 0.2515</code></pre>
 </div>
 <div id="problem-2" class="section level1">
 <h1>Problem 2</h1>
@@ -404,7 +404,7 @@ BienCo = function(){
 n = 10000
 P_A = mean(replicate(n, BienCo()))
 cat(P_A)</code></pre>
-<pre><code>## 0.4253</code></pre>
+<pre><code>## 0.4212</code></pre>
 </div>
 <div id="problem-3" class="section level1">
 <h1>Problem 3</h1>
@@ -425,7 +425,43 @@ BienCo = function(){
 
 P_A = mean(replicate(1000, BienCo()))
 cat(P_A)</code></pre>
-<pre><code>## 0.731</code></pre>
+<pre><code>## 0.717</code></pre>
+</div>
+<div id="bài-toán-monty-hall-tổng-quát" class="section level1">
+<h1>Bài toán Monty Hall tổng quát</h1>
+<p>Trong <span class="math inline">\(1\)</span> trò chơi truyền hình ở
+Mỹ, người chơi đứng trước <span class="math inline">\(n\)</span> cánh
+cửa. Phía sau một cánh cửa là một chiếc xe hơi, phía sau <span class="math inline">\(n−1\)</span> cánh cửa còn lại là các con dê. Đầu
+tiên người chơi chọn ngẫu nhiên một trong n cánh cửa. Sau đó, người dẫn
+chương trình sẽ mở <span class="math inline">\(k\)</span> (điều kiện
+<span class="math inline">\(1 \le k \le n−2\)</span>)trong <span class="math inline">\(n−1\)</span> cánh cửa còn lại có con dê phía sau.
+Lúc này người chơi sẽ đưa ra quyết định có thay đổi lựa chọn ban đầu hay
+không. Dùng mô phỏng để tính xác suất chọn được cửa có xe hơi trong hai
+khả năng quyết định của người chơi.</p>
+<pre class="r"><code>BienCo = function(n, k){
+  doors = 1:n
+  Car = sample(doors, 1)
+  Choice = sample(doors, 1)
+  
+  can_open = doors[doors != Choice &amp; doors != Car]
+  if (length(can_open) == 1)
+    opened = can_open
+  else 
+    opened = sample(can_open, k)
+  
+  can_switch = doors[doors != Choice &amp; !(doors %in% opened)]
+  
+  exc = can_switch[sample(length(can_switch), 1)]
+  
+  return (c(Choice == Car, exc == Car))
+}
+n = 50
+k = 20
+simp = replicate(10000, BienCo(n, k))
+cat(&quot;Xac suat neu giu cua:&quot;, mean(simp[1, ]), &quot;Gia tri chinh xac:&quot;, 1/n, &#39;\n&#39;)</code></pre>
+<pre><code>## Xac suat neu giu cua: 0.0199 Gia tri chinh xac: 0.02</code></pre>
+<pre class="r"><code>cat(&quot;Xac suat neu doi cua:&quot;, mean(simp[2, ]), &quot;Gia tri chinh xac:&quot;, (n-1)/ (n * (n - k - 1)))</code></pre>
+<pre><code>## Xac suat neu doi cua: 0.0368 Gia tri chinh xac: 0.0337931</code></pre>
 </div>
 
 
