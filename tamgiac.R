@@ -22,6 +22,8 @@ cat(P_A)
 
 
 
+
+
 # Tính xác suất chọn một điểm trong hình tròn bán kính bằng 1 sao cho điểm đó nằm trong hình vuông nội tiếp
 
 PhepThu = function(){
@@ -89,6 +91,30 @@ BienCo = function(){
 
 n = 10000
 cat(mean(replicate(n, BienCo())))
+
+
+
+
+PhepThu = function(){
+  S = sample(1:52, 5, FALSE);
+  S = sort(S)
+  for (i in 1:5){
+    S[i] = S[i] %/% 4 + (S[i] %% 4 != 0)
+  }
+  return (S)
+}
+BienCo = function(){
+  p = PhepThu()
+  cnt = 0
+  for (i in 1:4){
+    cnt = cnt + (p[i] == p[i + 1])
+  }
+  return (cnt == 1)
+}
+
+n = 10000
+P_A = mean(replicate(n, BienCo()))
+cat(P_A)
 
 
 

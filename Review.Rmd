@@ -1,0 +1,76 @@
+---
+title: "Review Difficult Problem"
+output: html_document
+---
+# Problem 1
+Một cây que được bẻ ngẫu nhiên thành 3 khúc. Tính xác suất để 3 khúc đó tạo thành 1 tam giác
+
+```{r}
+PhepThu = function(){
+  res = runif(2, 0, 1)
+  if (res[1] > 0 & res[1] < res[2] & res[2] < 1)
+    return (res)
+  else 
+    PhepThu()
+}
+A = function(){
+  p = PhepThu()
+  L1 = p[1]
+  L2 = p[2] - p[1]
+  L3 = 1 - p[2]
+  return (L1 + L2 > L3 & L1 + L3 > L2 & L2 + L3 > L1)
+}
+
+n = 10000
+BienCo = replicate(n, A())
+P_A = mean(BienCo)
+cat(P_A)
+
+```
+
+# Problem 2 
+Một bộ bài có 52 lá bài gồm 13 quân bài K,Q,J,10,9,8,7,6,5,4,3,2,A, mỗi quân bài có 4 chất cơ, rô, chuồn và bích. Rút ngẫu nhiên 5 lá bài từ bộ bài không hoàn lại. Tính xác suất trong 5 lá có đúng một đôi (một cặp bài cùng quần bài, ba lá còn lại khác quân bài).
+
+```{r}
+PhepThu = function(){
+  S = sample(1:52, 5, FALSE);
+  S = sort(S)
+  for (i in 1:5){
+    S[i] = S[i] %/% 4 + (S[i] %% 4 != 0)
+  }
+  return (S)
+}
+BienCo = function(){
+  p = PhepThu()
+  cnt = 0
+  for (i in 1:4){
+    cnt = cnt + (p[i] == p[i + 1])
+  }
+  return (cnt == 1)
+}
+
+n = 10000
+P_A = mean(replicate(n, BienCo()))
+cat(P_A)
+```
+
+# Problem 3
+Chọn ngẫu nhiên 5 số từ tập hợp các số nguyên từ 1 đến 20, không hoàn lại. Tính xác suất có ít nhất hai số liên tiếp.
+
+```{r}
+PhepThu = function(){
+  data = sample(1:20, 5, FALSE)
+  return (sort(data))
+}
+BienCo = function(){
+  data = PhepThu()
+  for (i in 1:4){
+    if (data[i] + 1 == data[i + 1])
+      return (TRUE)
+  }
+  return (FALSE)
+}
+
+P_A = mean(replicate(1000, BienCo()))
+cat(P_A)
+```
