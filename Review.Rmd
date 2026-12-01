@@ -103,3 +103,43 @@ cat("Xac suat neu giu cua:", mean(simp[1, ]), "Gia tri chinh xac:", 1/n, '\n')
 cat("Xac suat neu doi cua:", mean(simp[2, ]), "Gia tri chinh xac:", (n-1)/ (n * (n - k - 1)))
 
 ```
+
+# Vẽ đồ thi cho biến ngẫu nhiên rời rạc 
+
+$P(X = k) = choose(8, k) * 0.3^k * 0.7^{8 - k}$
+```{r}
+p = function(k) choose(8, k) * 0.3^k * 0.7 ^(8 - k)
+F = function(k) sum(p(1:k))
+#F = Vectorize(F)
+
+k = 0:8
+plot(k, p(k), type = "h", ylab = "P(X = x)")
+```
+
+# Vẽ đồ thị cho hàm liên tục 
+
+Cho $f(x) = \frac{1}{\sqrt{2\pi\sigma^2}} e^{-\frac{(x-\mu)^2}{2\sigma^2}}$.
+
+## Hàm mật độ 
+```{r}
+f = function(x, mu = 0, sigma = 1){
+  1 / sqrt(2 * pi * sigma^2) * exp(-(x - mu)^2 / (2 * sigma^2))
+}
+curve(f(x), from = -3, to = 3, ylab = "f(x)")
+```
+
+
+## Hàm phân phối xấc suất 
+
+```{r}
+f = function(x, mu = 0, sigma = 1){
+  1 / sqrt(2 * pi * sigma^2) * exp(-(x - mu)^2 / (2 * sigma^2))
+}
+F = function(a, mu = 0, sigma = 1){
+  integrate(function(x) f(x, mu, sigma), lower = -Inf, upper = a)$value
+}
+F = Vectorize(F)
+curve(F(x), from = -3, to = 3, ylab = "F(x)")
+```
+
+

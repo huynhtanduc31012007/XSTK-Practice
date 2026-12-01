@@ -167,17 +167,16 @@ cat("Doi cua: ", mean(simp[2, ]))
 
 
 
-
-
 BienCo = function(n, k){
   doors = 1:n
   Car = sample(doors, 1)
   Choice = sample(doors, 1)
   
   can_open = doors[doors != Choice & doors != Car]
+  
   if (length(can_open) == 1)
     opened = can_open
-  else 
+  else
     opened = sample(can_open, k)
   
   can_switch = doors[doors != Choice & !(doors %in% opened)]
@@ -186,14 +185,45 @@ BienCo = function(n, k){
   
   return (c(Choice == Car, exc == Car))
 }
-n = 50
-k = 20
+
+n = 3
+k = 1
 simp = replicate(10000, BienCo(n, k))
-cat("Xac suat neu giu cua:", mean(simp[1, ]), "Gia tri chinh xac:", 1/n, '\n')
-cat("Xac suat neu doi cua:", mean(simp[2, ]), "Gia tri chinh xac:", (n-1)/ (n * (n - k - 1)))
+
+cat("Xac suat neu giu cua:", mean(simp[1,]), "Xac suat chinh xac:", 1/n, '\n')
+cat("Xac suat neu doi cua:", mean(simp[2,]), "Xac suat chinh xac:", (n-1)/(n * (n - k - 1)))
 
 
 
+
+
+
+
+
+#plot(k, p(k), type = "h", xlab = "P(X = x)" )
+
+
+
+
+#integrate(function(x) f(x, 0, 1), lower = -Inf, upper = Inf)
+#curve(f(x, 0, 1), from = -3, to = 3, ylab = "f(x)")
+
+
+
+p = function(k) choose(8, k) * 0.3^k * 0.7 ^(8 - k)
+F = function(k) sum(p(1:k))
+F = Vectorize(F)
+
+f = function(x, mu = 0, sigma = 1){
+  1/sqrt(2 * pi * sigma^2) * exp(-(x-mu)^2/(2 * sigma^2))
+}
+F2 = function(a, mu = 0, sigma = 1){
+  integrate(function(x) f(x, mu, sigma), lower = -Inf, upper = a)$value
+}
+F2 = Vectorize(F2)
+
+
+curve(F2(x), from = -3, to = 3, ylab = "F(x)")
 
 
 
